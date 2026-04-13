@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+db.sqlite3
+.env
+care_media/
+static/
+*.log
+.venv/
+venv/

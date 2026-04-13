@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+.next/
+out/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug logs
+npm-debug.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+
+# Flutter build artifacts
+car_care/build/
+car_care/.dart_tool/
+car_care/.packages
+car_care/.flutter-plugins
+car_care/.flutter-plugins-dependencies
+*.apk
+*.aab
+*.ipa
+
+# Prisma
+*.db
+
+# Misc
+*.tsbuildinfo
+.turbo/
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+venv/
+.venv/
+env/
+*.sqlite3
+db.sqlite3
+car_care_admin/venv/
+car_care_admin/static/
+car_care_admin/care_media/
+
+# Tembo reference project (not part of Car Care)
+tembo_admin_backend/
+
+# AI/Plan files
+BACKEND_AND_WEB_PLAN.md
+CLAUDE.md
+.claude/
+
+# Random images
+WhatsApp Image*
