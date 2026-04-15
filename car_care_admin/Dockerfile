@@ -31,5 +31,3 @@ EXPOSE 8001
 
 # Run startup script
 CMD ["/start.sh"]
-
-# CMD ["python", "manage.py", "runserver", "0.0.0.0:8001"]
