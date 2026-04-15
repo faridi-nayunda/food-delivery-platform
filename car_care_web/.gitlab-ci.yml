@@ -1,63 +1,11 @@
 stages:
-  - pull
-  - build_image
-  - update-config
-  - k8-pull
+  - test
 
-variables:
-  K8S_CONFIG_FILE: /home/k8-master/.ridc_project/manifest-repo/carcare/care_frontend.yaml
-
-before_script:
-  - export COMMIT_HASH=$CI_COMMIT_SHORT_SHA
-
-pull:
-  stage: pull
+test-job:
+  stage: test
   script:
-   - cd /mnt/shared_volume/.project/car-care-platform/car_care_web
-   - git pull 
+    - echo "Pipeline is working"
   tags:
-   - devops-01
+    - devops-01
   only:
-   - main
-
-build_image:
-  stage: build_image
-  script:
-   - cd /mnt/shared_volume/.project/car-care-platform/car_care_web
-   - echo $DOCKER_PASSWORD | docker login $DOCKER_REGISTRY -u $DOCKER_USERNAME --password-stdin
-   - docker build -t carcare-frontend:$COMMIT_HASH .
-   - docker tag carcare-frontend:$COMMIT_HASH 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
-   - docker push 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
-   - docker rmi carcare-frontend:$COMMIT_HASH 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
-
-  allow_failure: true
-  tags:
-   - devops-01
-  only:
-   - main
-
-update-config:
-  stage: update-config
-  script:
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
-   - sed -i "s|172.17.17.84:8080/carcare-frontend:[a-zA-Z0-9]*|172.17.17.84:8080/carcare-frontend:$COMMIT_HASH|" $K8S_CONFIG_FILE
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git add $K8S_CONFIG_FILE
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git commit -m "Update image carcare-frontend:$COMMIT_HASH"
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git push
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
-  allow_failure: true
-  tags:
-   - kube
-  only:
-   - main
-
-k8-pull:
-  stage: k8-pull
-  script:
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
-   - kubectl apply -f /home/k8-master/.ridc_project/manifest-repo/carcare/carcare_frontend.yaml
-  allow_failure: true
-  tags:
-   - kube
-  only:
-   - main
+    - main
