@@ -136,14 +136,15 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# -------------------------------------------------------------------
-# Static and Media
-# -------------------------------------------------------------------
-STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR.parent, 'static')
 
-MEDIA_ROOT = os.path.join(BASE_DIR.parent, 'care_media')
-MEDIA_URL = '/care_media/'
+#media files
+MEDIA_URL = "/media/"
+MEDIA_ROOT = "/app/media"
+
+#Static files
+STATIC_URL = "/static/"
+STATIC_ROOT = "BASE_DIR / 'static'"
+
 
 # -------------------------------------------------------------------
 # Default primary key field type
