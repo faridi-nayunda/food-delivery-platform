@@ -61,4 +61,3 @@ k8-pull:
    - kube
   only:
    - main
-
