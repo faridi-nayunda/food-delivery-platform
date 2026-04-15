@@ -5,8 +5,8 @@ stages:
   - k8-pull
 
 variables:
-  FRONTEND_CONFIG_FILE: /home/k8-master/.ridc_project/manifest-repo/carcare/care_frontend.yaml
-  BACKEND_CONFIG_FILE: /home/k8-master/.ridc_project/manifest-repo/carcare/care_backend.yaml
+  FRONTEND_CONFIG_FILE: /home/k8-master/.ridc_project/manifest-repo/carcare/carcare_frontend.yaml
+  BACKEND_CONFIG_FILE: /home/k8-master/.ridc_project/manifest-repo/carcare/carcare_backend.yaml
 
 before_script:
   - export COMMIT_HASH=$CI_COMMIT_SHORT_SHA
