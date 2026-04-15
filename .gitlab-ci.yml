@@ -66,51 +66,51 @@ k8-pull-frontend:
 # =============================
 # BACKEND JOBS
 # =============================
-# pull-backend:
-#   stage: pull
-#   script:
-#     - cd /mnt/shared_volume/.project/car-care-platform/car_care_admin
-#     - git pull
-#   tags:
-#     - devops-01
-#   only:
-#     - main
+pull-backend:
+  stage: pull
+  script:
+    - cd /mnt/shared_volume/.project/car-care-platform/car_care_admin
+    - git pull
+  tags:
+    - devops-01
+  only:
+    - main
 
-# build-backend:
-#   stage: build_image
-#   script:
-#     - cd /mnt/shared_volume/.project/car-care-platform/car_care_admin
-#     - echo $DOCKER_PASSWORD | docker login $DOCKER_REGISTRY -u $DOCKER_USERNAME --password-stdin
-#     - docker build -t carcare-backend:$COMMIT_HASH .
-#     - docker tag carcare-backend:$COMMIT_HASH 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
-#     - docker push 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
-#     - docker rmi carcare-backend:$COMMIT_HASH 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
-#   allow_failure: true
-#   tags:
-#     - devops-01
-#   only:
-#     - main
+build-backend:
+  stage: build_image
+  script:
+    - cd /mnt/shared_volume/.project/car-care-platform/car_care_admin
+    - echo $DOCKER_PASSWORD | docker login $DOCKER_REGISTRY -u $DOCKER_USERNAME --password-stdin
+    - docker build -t carcare-backend:$COMMIT_HASH .
+    - docker tag carcare-backend:$COMMIT_HASH 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
+    - docker push 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
+    - docker rmi carcare-backend:$COMMIT_HASH 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
+  allow_failure: true
+  tags:
+    - devops-01
+  only:
+    - main
 
-# update-config-backend:
-#   stage: update-config
-#   script:
-#     - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
-#     - sed -i "s|172.17.17.84:8080/carcare-backend:[a-zA-Z0-9]*|172.17.17.84:8080/carcare-backend:$COMMIT_HASH|" $BACKEND_CONFIG_FILE
-#     - git add $BACKEND_CONFIG_FILE
-#     - git commit -m "Update image carcare-backend:$COMMIT_HASH"
-#     - git push
-#   allow_failure: true
-#   tags:
-#     - kube
-#   only:
-#     - main
+update-config-backend:
+  stage: update-config
+  script:
+    - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
+    - sed -i "s|172.17.17.84:8080/carcare-backend:[a-zA-Z0-9]*|172.17.17.84:8080/carcare-backend:$COMMIT_HASH|" $BACKEND_CONFIG_FILE
+    - git add $BACKEND_CONFIG_FILE
+    - git commit -m "Update image carcare-backend:$COMMIT_HASH"
+    - git push
+  allow_failure: true
+  tags:
+    - kube
+  only:
+    - main
 
-# k8-pull-backend:
-#   stage: k8-pull
-#   script:
-#     - kubectl apply -f $BACKEND_CONFIG_FILE
-#   allow_failure: true
-#   tags:
-#     - kube
-#   only:
-#     - main
+k8-pull-backend:
+  stage: k8-pull
+  script:
+    - kubectl apply -f $BACKEND_CONFIG_FILE
+  allow_failure: true
+  tags:
+    - kube
+  only:
+    - main
