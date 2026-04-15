@@ -5,37 +5,45 @@ stages:
   - k8-pull
 
 variables:
-  K8S_CONFIG_FILE: /home/k8-master/.ridc_project/manifest-repo/carcare/care_frontend.yaml
+  FRONTEND_PATH: car_care_web
+  BACKEND_PATH: car_care_admin
 
 before_script:
   - export COMMIT_HASH=$CI_COMMIT_SHORT_SHA
 
-pull:
+# =============================
+# FRONTEND JOBS
+# =============================
+pull-frontend:
   stage: pull
   script:
-   - cd /mnt/shared_volume/.project/car-care-platform/car_care_web
-   - git pull 
+    - cd /mnt/shared_volume/.project/car-care-platform/car_care_web
+    - git pull
   tags:
-   - devops-01
+    - devops-01
   only:
-   - main
+    changes:
+      - car_care_web/**/*
+    refs:
+      - main
 
-build_image:
+build-frontend:
   stage: build_image
   script:
-   - cd /mnt/shared_volume/.project/car-care-platform/car_care_web
-   - echo $DOCKER_PASSWORD | docker login $DOCKER_REGISTRY -u $DOCKER_USERNAME --password-stdin
-   - docker build -t carcare-frontend:$COMMIT_HASH .
-   - docker tag carcare-frontend:$COMMIT_HASH 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
-   - docker push 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
-   - docker rmi carcare-frontend:$COMMIT_HASH 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
-
+    - cd /mnt/shared_volume/.project/car-care-platform/car_care_web
+    - echo $DOCKER_PASSWORD | docker login $DOCKER_REGISTRY -u $DOCKER_USERNAME --password-stdin
+    - docker build -t carcare-frontend:$COMMIT_HASH .
+    - docker tag carcare-frontend:$COMMIT_HASH 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
+    - docker push 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
+    - docker rmi carcare-frontend:$COMMIT_HASH 172.17.17.84:8080/carcare-frontend:$COMMIT_HASH
   allow_failure: true
   tags:
-   - devops-01
+    - devops-01
   only:
-   - main
-
+    changes:
+      - car_care_web/**/*
+    refs:
+      - main
 update-config:
   stage: update-config
   script:
@@ -61,4 +69,40 @@ k8-pull:
    - kube
   only:
    - main
+
+# =============================
+# BACKEND JOBS
+# =============================
+pull-backend:
+  stage: pull
+  script:
+    - cd /mnt/shared_volume/.project/car-care-platform/car_care_admin
+    - git pull
+  tags:
+    - devops-01
+  only:
+    changes:
+      - car_care_admin/**/*
+    refs:
+      - main
+
+build-backend:
+  stage: build_image
+  script:
+    - cd /mnt/shared_volume/.project/car-care-platform/car_care_admin
+    - echo $DOCKER_PASSWORD | docker login $DOCKER_REGISTRY -u $DOCKER_USERNAME --password-stdin
+    - docker build -t carcare-backend:$COMMIT_HASH .
+    - docker tag carcare-backend:$COMMIT_HASH 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
+    - docker push 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
+    - docker rmi carcare-backend:$COMMIT_HASH 172.17.17.84:8080/carcare-backend:$COMMIT_HASH
+  allow_failure: true
+  tags:
+    - devops-01
+  only:
+    changes:
+      - car_care_admin/**/*
+    refs:
+      - main
+
+
 
