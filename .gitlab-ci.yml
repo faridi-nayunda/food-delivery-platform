@@ -5,8 +5,8 @@ stages:
   - k8-pull
 
 variables:
-  FRONTEND_PATH: car_care_web
-  BACKEND_PATH: car_care_admin
+  FRONTEND_CONFIG_FILE: /home/k8-master/.ridc_project/manifest-repo/carcare/care_frontend.yaml
+  BACKEND_CONFIG_FILE: /home/k8-master/.ridc_project/manifest-repo/carcare/care_backend.yaml
 
 before_script:
   - export COMMIT_HASH=$CI_COMMIT_SHORT_SHA
@@ -22,10 +22,7 @@ pull-frontend:
   tags:
     - devops-01
   only:
-    changes:
-      - car_care_web/**/*
-    refs:
-      - main
+    - main
 
 build-frontend:
   stage: build_image
@@ -40,43 +37,31 @@ build-frontend:
   tags:
     - devops-01
   only:
-    changes:
-      - car_care_web/**/*
-    refs:
-      - main
+    - main
 
-update-config:
+update-config-frontend:
   stage: update-config
   script:
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
-   - sed -i "s|172.17.17.84:8080/carcare-frontend:[a-zA-Z0-9]*|172.17.17.84:8080/carcare-frontend:$COMMIT_HASH|" $K8S_CONFIG_FILE
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git add $K8S_CONFIG_FILE
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git commit -m "Update image carcare-frontend:$COMMIT_HASH"
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git push
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
+    - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
+    - sed -i "s|172.17.17.84:8080/carcare-frontend:[a-zA-Z0-9]*|172.17.17.84:8080/carcare-frontend:$COMMIT_HASH|" $FRONTEND_CONFIG_FILE
+    - git add $FRONTEND_CONFIG_FILE
+    - git commit -m "Update image carcare-frontend:$COMMIT_HASH"
+    - git push
   allow_failure: true
   tags:
-   - kube
+    - kube
   only:
-    changes:
-      - car_care_web/**/*
-    refs:
-      - main
+    - main
 
-k8-pull:
+k8-pull-frontend:
   stage: k8-pull
   script:
-   - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
-   - kubectl apply -f /home/k8-master/.ridc_project/manifest-repo/carcare/carcare_frontend.yaml
+    - kubectl apply -f $FRONTEND_CONFIG_FILE
   allow_failure: true
   tags:
-   - kube
+    - kube
   only:
-    changes:
-      - car_care_web/**/*
-    refs:
-      - main
-
+    - main
 
 # =============================
 # BACKEND JOBS
@@ -89,10 +74,7 @@ pull-backend:
   tags:
     - devops-01
   only:
-    changes:
-      - car_care_admin/**/*
-    refs:
-      - main
+    - main
 
 build-backend:
   stage: build_image
@@ -107,10 +89,28 @@ build-backend:
   tags:
     - devops-01
   only:
-    changes:
-      - car_care_admin/**/*
-    refs:
-      - main
+    - main
 
+update-config-backend:
+  stage: update-config
+  script:
+    - cd /home/k8-master/.ridc_project/manifest-repo/ && git pull
+    - sed -i "s|172.17.17.84:8080/carcare-backend:[a-zA-Z0-9]*|172.17.17.84:8080/carcare-backend:$COMMIT_HASH|" $BACKEND_CONFIG_FILE
+    - git add $BACKEND_CONFIG_FILE
+    - git commit -m "Update image carcare-backend:$COMMIT_HASH"
+    - git push
+  allow_failure: true
+  tags:
+    - kube
+  only:
+    - main
 
-
+k8-pull-backend:
+  stage: k8-pull
+  script:
+    - kubectl apply -f $BACKEND_CONFIG_FILE
+  allow_failure: true
+  tags:
+    - kube
+  only:
+    - main
