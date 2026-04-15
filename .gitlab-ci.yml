@@ -52,7 +52,7 @@ update-config-frontend:
     - kube
   only:
     - main
-
+    
 k8-pull-frontend:
   stage: k8-pull
   script:
