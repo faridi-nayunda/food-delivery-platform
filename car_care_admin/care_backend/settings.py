@@ -107,11 +107,11 @@ if HOST == 'production':
     DATABASES = {
         "default": {
          "ENGINE": "django.db.backends.postgresql",
-         "NAME": config("SQL_DATABASE"),
-         "USER": config("SQL_USER"),
-         "PASSWORD": config("SQL_PASSWORD"),
-         "HOST":  config("SQL_HOST"),
-         "PORT":  config("SQL_PORT"),
+         "NAME": os.environ.get("SQL_DATABASE"),
+         "USER": os.environ.get("SQL_USER"),
+         "PASSWORD": os.environ.get("SQL_PASSWORD"),
+         "HOST":  os.environ.get("SQL_HOST"),
+         "PORT":  os.environ.get("SQL_PORT"),
     }
 
     }
