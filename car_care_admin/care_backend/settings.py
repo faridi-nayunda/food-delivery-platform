@@ -105,14 +105,15 @@ WSGI_APPLICATION = 'care_backend.wsgi.application'
 # -------------------------------------------------------------------
 if HOST == 'production':
     DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.environ.get('DATABASE_NAME', 'car_care_admin_db'),
-            'USER': os.environ.get('DATABASE_USER', 'postgres'),
-            'PASSWORD': os.environ.get('DATABASE_PASSWORD', ''),
-            'HOST': os.environ.get('DATABASE_HOST', 'localhost'),
-            'PORT': os.environ.get('DATABASE_PORT', '5432'),
-        }
+        "default": {
+         "ENGINE": "django.db.backends.postgresql",
+         "NAME": config("SQL_DATABASE"),
+         "USER": config("SQL_USER"),
+         "PASSWORD": config("SQL_PASSWORD"),
+         "HOST":  config("SQL_HOST"),
+         "PORT":  config("SQL_PORT"),
+    }
+
     }
 else:
     DATABASES = {
