@@ -8,3 +8,4 @@ static/
 *.log
 .venv/
 venv/
+carcare_venv/
