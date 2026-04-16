@@ -4,15 +4,19 @@ Django settings for care_backend project.
 
 import os
 from pathlib import Path
-from dotenv import dotenv_values
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
-config = dotenv_values(".env")
+
+# Load .env file for local development
+# In production, Kubernetes secrets are injected as environment variables
+# load_dotenv() will not override existing environment variables
+load_dotenv(BASE_DIR / ".env")
 
 # -------------------------------------------------------------------
 # Environment handling
 # -------------------------------------------------------------------
-HOST = config.get('DJANGO_HOST', 'development').lower()
+HOST = os.environ.get('DJANGO_HOST', 'development').lower()
 
 if HOST == "production":
     DEBUG = False
@@ -22,7 +26,7 @@ else:
 # -------------------------------------------------------------------
 # Security
 # -------------------------------------------------------------------
-SECRET_KEY = config.get('SECRET_KEY', 'django-insecure-car-care-admin-dev-key-change-in-prod')
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-car-care-admin-dev-key-change-in-prod')
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "*"]
 
 # -------------------------------------------------------------------
@@ -103,11 +107,11 @@ if HOST == 'production':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': config.get('DATABASE_NAME', 'car_care_admin_db'),
-            'USER': config.get('DATABASE_USER', 'postgres'),
-            'PASSWORD': config.get('DATABASE_PASSWORD', ''),
-            'HOST': config.get('DATABASE_HOST', 'localhost'),
-            'PORT': config.get('DATABASE_PORT', '5432'),
+            'NAME': os.environ.get('DATABASE_NAME', 'car_care_admin_db'),
+            'USER': os.environ.get('DATABASE_USER', 'postgres'),
+            'PASSWORD': os.environ.get('DATABASE_PASSWORD', ''),
+            'HOST': os.environ.get('DATABASE_HOST', 'localhost'),
+            'PORT': os.environ.get('DATABASE_PORT', '5432'),
         }
     }
 else:
@@ -136,15 +140,17 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-
-#media files
+# -------------------------------------------------------------------
+# Media files
+# -------------------------------------------------------------------
 MEDIA_URL = "/media/"
 MEDIA_ROOT = "/app/media"
 
-#Static files
+# -------------------------------------------------------------------
+# Static files
+# -------------------------------------------------------------------
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / 'static'
-
 
 # -------------------------------------------------------------------
 # Default primary key field type
@@ -179,6 +185,10 @@ if DEBUG:
         "http://localhost:8001",
         "http://127.0.0.1:8000",
         "http://127.0.0.1:8001",
+    ]
+else:
+    CSRF_TRUSTED_ORIGINS = [
+        os.environ.get('CSRF_TRUSTED_ORIGIN', 'http://172.17.17.82:31056'),
     ]
 
 CORS_ALLOW_METHODS = ["GET", "OPTIONS", "PATCH", "POST", "PUT", "DELETE"]
@@ -219,4 +229,4 @@ REST_FRAMEWORK = {
 # -------------------------------------------------------------------
 # Defaults
 # -------------------------------------------------------------------
-DEFAULT_SUPER_PASS = config.get('DEFAULT_SUPER_PASS', 'care_admin')
+DEFAULT_SUPER_PASS = os.environ.get('DEFAULT_SUPER_PASS', 'care_admin')
