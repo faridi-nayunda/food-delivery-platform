@@ -115,4 +115,3 @@ k8-pull-backend:
     - kube
   only:
     - main
-
