@@ -143,7 +143,7 @@ MEDIA_ROOT = "/app/media"
 
 #Static files
 STATIC_URL = "/static/"
-STATIC_ROOT = "BASE_DIR / 'static'"
+STATIC_ROOT = BASE_DIR / 'static'"
 
 
 # -------------------------------------------------------------------
